@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-02-16T14:57:19.192646",
+  "total_tests": 8,
+  "passed_tests": 8,
+  "success_rate": "100.0%",
+  "results": [
+    {
+      "test": "Root API Endpoint",
+      "success": true,
+      "details": "Status: 200"
+    },
+    {
+      "test": "Create Booking",
+      "success": true,
+      "details": "Status: 200"
+    },
+    {
+      "test": "Get All Bookings",
+      "success": true,
+      "details": "Status: 200"
+    },
+    {
+      "test": "Create Contact Message",
+      "success": true,
+      "details": "Status: 200"
+    },
+    {
+      "test": "Create Order",
+      "success": true,
+      "details": "Status: 200"
+    },
+    {
+      "test": "Get All Orders",
+      "success": true,
+      "details": "Status: 200"
+    },
+    {
+      "test": "Invalid Booking (Missing Fields)",
+      "success": true,
+      "details": "Status: 422"
+    },
+    {
+      "test": "Invalid Order (Empty Items)",
+      "success": true,
+      "details": "Status: 422"
+    }
+  ]
+}
