@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 const CartPage = () => {
   const navigate = useNavigate();
   const [cart, setCart] = useState([]);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     const savedCart = localStorage.getItem('mimosa_cart');
@@ -18,11 +19,14 @@ const CartPage = () => {
         setCart([]);
       }
     }
+    setIsLoaded(true);
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('mimosa_cart', JSON.stringify(cart));
-  }, [cart]);
+    if (isLoaded) {
+      localStorage.setItem('mimosa_cart', JSON.stringify(cart));
+    }
+  }, [cart, isLoaded]);
 
   const updateQuantity = (itemId, change) => {
     setCart(cart.map(item => {
