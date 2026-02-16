@@ -16,19 +16,21 @@ const MenuPage = () => {
     : MENU_ITEMS.filter(item => item.category === selectedCategory);
 
   const addToCart = (item) => {
+    let updatedCart;
     const existingItem = cart.find(cartItem => cartItem.id === item.id);
     
     if (existingItem) {
-      setCart(cart.map(cartItem =>
+      updatedCart = cart.map(cartItem =>
         cartItem.id === item.id
           ? { ...cartItem, quantity: cartItem.quantity + 1 }
           : cartItem
-      ));
+      );
     } else {
-      setCart([...cart, { ...item, quantity: 1 }]);
+      updatedCart = [...cart, { ...item, quantity: 1 }];
     }
     
-    localStorage.setItem('mimosa_cart', JSON.stringify(cart));
+    setCart(updatedCart);
+    localStorage.setItem('mimosa_cart', JSON.stringify(updatedCart));
     toast.success(`${item.name} added to cart!`);
   };
 
